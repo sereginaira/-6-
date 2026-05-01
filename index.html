@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Writing a Letter about Driving Club | A1 English for 6th grade</title>
+  <!-- SortableJS for drag & drop reordering -->
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(145deg, #3b8f7a, #227a62);
+      font-family: 'Segoe UI', 'Comic Neue', 'Comic Sans MS', 'Nunito', system-ui, sans-serif;
+      padding: 25px 20px;
+      min-height: 100vh;
+    }
+
+    .main-card {
+      max-width: 1300px;
+      margin: 0 auto;
+      background: #fffef5;
+      border-radius: 60px;
+      box-shadow: 0 25px 40px rgba(0,0,0,0.25);
+      overflow: hidden;
+      padding: 20px 25px 35px;
+      transition: all 0.2s;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      text-align: center;
+      color: #ff8c42;
+      background: #fff2e0;
+      display: inline-block;
+      width: auto;
+      margin: 0 auto 10px;
+      padding: 8px 28px;
+      border-radius: 100px;
+      letter-spacing: -0.5px;
+      box-shadow: inset 0 -2px 0 #ffd8a5;
+    }
+
+    .title-wrap {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .sub {
+      text-align: center;
+      color: #4a6a5e;
+      font-weight: bold;
+      background: #e9f5ef;
+      display: inline-block;
+      padding: 5px 20px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin: 30px 0 20px;
+      border-bottom: 3px solid #ffd966;
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      background: #f3e1be;
+      border: none;
+      font-size: 1.2rem;
+      font-weight: bold;
+      padding: 12px 28px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #6b3f00;
+      font-family: inherit;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .tab-btn.active {
+      background: #ffaa44;
+      color: white;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      transform: scale(1.02);
+    }
+
+    .tab-content {
+      display: none;
+      animation: fade 0.25s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(7px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    /* Vocabulary & expressions grid */
+    .vocab-grid, .expressions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .card-item {
+      background: #fef7e8;
+      border-radius: 45px;
+      padding: 15px 18px;
+      border-left: 12px solid #ffaa55;
+      box-shadow: 0 8px 12px rgba(0,0,0,0.05);
+      font-weight: bold;
+      font-size: 1.05rem;
+      color: #3b2c1f;
+    }
+
+    .card-item span {
+      display: block;
+      font-size: 0.8rem;
+      color: #b46f3a;
+      font-weight: normal;
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    .expressions-grid .card-item {
+      border-left-color: #479f6e;
+      background: #f3fff0;
+    }
+
+    /* ordering sections (three letters) */
+    .letter-ordering-section {
+      background: #fff5e6;
+      border-radius: 55px;
+      padding: 20px;
+      margin-top: 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+    }
+
+    .letter-title {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #ffebcd;
+      padding: 6px 20px;
+      border-radius: 60px;
+      width: fit-content;
+    }
+
+    .sortable-list {
+      list-style: none;
+      background: #fff9f0;
+      border-radius: 48px;
+      padding: 16px;
+      margin: 15px 0;
+      border: 2px dashed #ffbc6e;
+      min-height: 260px;
+    }
+
+    .sortable-list li {
+      background: white;
+      margin: 10px 0;
+      padding: 12px 18px;
+      border-radius: 50px;
+      cursor: grab;
+      border: 1px solid #ffe1aa;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: 0.1s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sortable-list li:active {
+      cursor: grabbing;
+    }
+
+    .sortable-list li::before {
+      content: "⋮⋮";
+      font-size: 1.4rem;
+      color: #ff9f4a;
+      font-weight: bold;
+      margin-right: 8px;
+    }
+
+    .check-btn {
+      background: #3b8b6e;
+      border: none;
+      padding: 10px 28px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 40px;
+      color: white;
+      cursor: pointer;
+      margin-right: 15px;
+      transition: all 0.1s;
+      box-shadow: 0 3px 0 #1d5b45;
+    }
+
+    .check-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #1d5b45;
+    }
+
+    .reset-ordering {
+      background: #e0a158;
+      box-shadow: 0 3px 0 #9b5e2c;
+    }
+
+    .order-feedback {
+      display: inline-block;
+      margin-left: 20px;
+      font-weight: bold;
+      background: #e9e1d0;
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+    }
+
+    hr {
+      margin: 15px 0;
+      border: 1px solid #ffddb0;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 35px;
+      font-size: 0.8rem;
+      color: #b96f30;
+    }
+
+    @media (max-width: 750px) {
+      .main-card { padding: 15px; }
+      .tab-btn { padding: 8px 18px; font-size: 1rem; }
+      .sortable-list li { font-size: 0.85rem; padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+<div class="main-card">
+  <div class="title-wrap">
+    <h1>📬 WRITING A LETTER 🚗</h1>
+    <div class="sub">✏️ A1 level | How to write about driving club (6th grade)</div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab1">📚 VOCABULARY</button>
+    <button class="tab-btn" data-tab="tab2">💬 USEFUL EXPRESSIONS</button>
+    <button class="tab-btn" data-tab="tab3">🔀 ORDER THE LETTERS</button>
+  </div>
+
+  <!-- TAB 1: VOCABULARY -->
+  <div id="tab1" class="tab-content active">
+    <h2 style="color:#c2692a; margin-left: 10px;">✨ Key words for the letter</h2>
+    <div class="vocab-grid">
+      <div class="card-item">🚗 drive <span>водить машину</span></div>
+      <div class="card-item">🚘 car <span>автомобиль</span></div>
+      <div class="card-item">🔰 try <span>попробовать</span></div>
+      <div class="card-item">📜 driving licence <span>водительские права</span></div>
+      <div class="card-item">👩‍🏫 instructor <span>инструктор</span></div>
+      <div class="card-item">🏁 club <span>клуб</span></div>
+      <div class="card-item">😊 fun <span>веселье, интересно</span></div>
+      <div class="card-item">🏠 house / home <span>дом</span></div>
+      <div class="card-item">🤞 wish <span>желать, хотеть (чтобы)</span></div>
+      <div class="card-item">📧 email <span>электронное письмо</span></div>
+      <div class="card-item">🧒 young <span>молодой</span></div>
+      <div class="card-item">🤔 difficult <span>трудный</span></div>
+      <div class="card-item">🤩 interesting <span>интересный</span></div>
+      <div class="card-item">🤝 together <span>вместе</span></div>
+      <div class="card-item">🛡️ safe <span>безопасный</span></div>
+      <div class="card-item">👍 would like <span>хотел(а) бы</span></div>
+    </div>
+    <p style="margin-top: 20px; background: #f4e5d3; border-radius: 50px; padding: 8px 16px; text-align: center;">⭐ 16 важных слов. Используй их, чтобы написать письмо другу про вождение.</p>
+  </div>
+
+  <!-- TAB 2: USEFUL EXPRESSIONS (≥15 phrases for writing this letter) -->
+  <div id="tab2" class="tab-content">
+    <h2 style="color:#2b6e55; margin-left: 10px;">💡 Phrases you can use in your letter</h2>
+    <div class="expressions-grid">
+      <div class="card-item">Hello dear Jack, <span>Привет, дорогой Джек</span></div>
+      <div class="card-item">How are you? <span>Как дела?</span></div>
+      <div class="card-item">Thank you for your email. <span>Спасибо за твоё письмо.</span></div>
+      <div class="card-item">You asked me about driving. <span>Ты спросил меня о вождении.</span></div>
+      <div class="card-item">I have never tried driving a car. <span>Я никогда не пробовал(а) водить машину.</span></div>
+      <div class="card-item">I am too young for a driving licence. <span>Я слишком молод(а) для прав.</span></div>
+      <div class="card-item">I would like to try driving. <span>Я хотел(а) бы попробовать водить.</span></div>
+      <div class="card-item">I would like to join a driving club. <span>Я хотел(а) бы вступить в автомобильный клуб.</span></div>
+      <div class="card-item">Would you like to join such a club? <span>Ты хотел(а) бы вступить в такой клуб?</span></div>
+      <div class="card-item">It sounds fun. <span>Это звучит весело.</span></div>
+      <div class="card-item">I wish we had a driving club near my house. <span>Жаль, что рядом с домом нет автоклуба.</span></div>
+      <div class="card-item">My dad says it is difficult but interesting. <span>Мой папа говорит, что это трудно, но интересно.</span></div>
+      <div class="card-item">Maybe we can find a safe driving club for beginners. <span>Может, найдём безопасный клуб для начинающих.</span></div>
+      <div class="card-item">Write back soon. <span>Ответь скорее.</span></div>
+      <div class="card-item">Best wishes, <span>С наилучшими пожеланиями,</span></div>
+      <div class="card-item">I think together it would be great! <span>Думаю, вместе было бы здорово!</span></div>
+      <div class="card-item">Can you tell me about your hobbies? <span>Расскажешь о своих увлечениях?</span></div>
+    </div>
+    <p style="margin-top: 16px; background:#f0e2d0; border-radius: 40px; padding: 6px 12px; text-align: center;">📨 Используй эти фразы, чтобы написать письмо. Выбери 5-6 и составь свой текст!</p>
+  </div>
+
+  <!-- TAB 3: ORDER THE LETTER PARTS (3 letters: Alisa, Alex + third variant) -->
+  <div id="tab3" class="tab-content">
+    <h2 style="color:#b45f1b; margin-left: 8px;">📩 Put the parts of the letters in the correct order</h2>
+    <p style="margin-left: 12px; background:#ffefdb; display: inline-block; border-radius: 30px; padding: 5px 18px;">Перетаскивай строки мышкой (drag & drop). Нажми "Проверить порядок" для каждого письма.</p>
+  
+    <!-- LETTER 1 (Alisa) - 8 parts -->
+    <div class="letter-ordering-section">
+      <div class="letter-title">
+        <span>✉️ LETTER 1 (Alisa)</span>
+        <span style="font-size: 0.8rem;">📎 перетащи в правильную последовательность</span>
+      </div>
+      <ul id="sortable-letter1" class="sortable-list"></ul>
+      <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <button class="check-btn" data-check="letter1">✅ Проверить порядок (Letter 1)</button>
+        <button class="reset-ordering" data-reset="letter1">🔄 Сбросить</button>
+        <span id="feedback-letter1" class="order-feedback">⚡ Перетащи строки и проверь</span>
+      </div>
+    </div>
+  
+    <!-- LETTER 2 (Alex) - 8 parts -->
+    <div class="letter-ordering-section">
+      <div class="letter-title">
+        <span>✉️ LETTER 2 (Alex)</span>
+        <span style="font-size: 0.8rem;">📎 установи правильный порядок</span>
+      </div>
+      <ul id="sortable-letter2" class="sortable-list"></ul>
+      <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <button class="check-btn" data-check="letter2">✅ Проверить порядок (Letter 2)</button>
+        <button class="reset-ordering" data-reset="letter2">🔄 Сбросить</button>
+        <span id="feedback-letter2" class="order-feedback">⚡ Перетащи и проверь</span>
+      </div>
+    </div>
+
+    <!-- LETTER 3 (Emma - third variant) - 8 parts -->
+    <div class="letter-ordering-section">
+      <div class="letter-title">
+        <span>✉️ LETTER 3 (Emma – third variant)</span>
+        <span style="font-size: 0.8rem;">📎 новый вариант письма</span>
+      </div>
+      <ul id="sortable-letter3" class="sortable-list"></ul>
+      <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <button class="check-btn" data-check="letter3">✅ Проверить порядок (Letter 3)</button>
+        <button class="reset-ordering" data-reset="letter3">🔄 Сбросить</button>
+        <span id="feedback-letter3" class="order-feedback">⚡ Перетащи и проверь</span>
+      </div>
+    </div>
+    <p style="text-align: center; margin-top: 15px;">🌟 Всего 24 предложения (3 письма по 8 строк). Перетаскивай, учись строить письмо правильно!</p>
+  </div>
+
+  <footer>🚗 A1 для 6 класса. Три варианта письма про вождение: учимся писать друзьям!</footer>
+</div>
+
+<script>
+  // ------------------- TAB SWITCHING -------------------
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabContents = document.querySelectorAll('.tab-content');
+
+  function switchTab(tabId) {
+    tabContents.forEach(content => content.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    tabBtns.forEach(btn => {
+      btn.classList.remove('active');
+      if (btn.getAttribute('data-tab') === tabId) btn.classList.add('active');
+    });
+  }
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tabId = btn.getAttribute('data-tab');
+      if (tabId) switchTab(tabId);
+    });
+  });
+
+  // ------------------- DEFINITIONS FOR THREE LETTERS -------------------
+  // CORRECT order (full letter sequences)
+  const correctOrderLetter1 = [
+    "Hello dear Jack.",
+    "How are you? Thank you for your email.",
+    "You asked me about driving a car. Well, I have never tried driving a car.",
+    "I am too young for a licence. But I would like to try driving with an instructor.",
+    "Also I would like to join such a club because it sounds fun.",
+    "Unfortunately we don't have a driving club near my house, but I wish we had one.",
+    "Write back soon.",
+    "Best wishes, Alisa"
+  ];
+
+  const correctOrderLetter2 = [
+    "Dear Jack.",
+    "How are you? Thanks for your email.",
+    "You asked me about driving. I have never driven a car because I am only 14.",
+    "But I would really like to try it one day.",
+    "My dad says it is difficult but interesting.",
+    "Would you like to join such a club? I think yes – together it would be great.",
+    "Maybe we can find a safe driving club for beginners.",
+    "Write back soon. Best wishes, Alex"
+  ];
+
+  // THIRD VARIANT (Emma) – new letter about driving club
+  const correctOrderLetter3 = [
+    "Hi Jack!",
+    "How is everything? Thank you for your last email.",
+    "You asked if I ever tried driving. No, I haven't. I'm only 13.",
+    "But I would like to try driving a car one day.",
+    "I think a driving club for teenagers sounds amazing.",
+    "Would you like to join such a club with me? We can learn together.",
+    "Maybe next summer we can find a safe driving school.",
+    "Write back soon. Best wishes, Emma"
+  ];
+
+  // JUMBLED (initial random order for each letter – fixed but shuffled)
+  const jumbledLetter1 = [
+    "Write back soon.",
+    "Hello dear Jack.",
+    "Also I would like to join such a club because it sounds fun.",
+    "How are you? Thank you for your email.",
+    "Unfortunately we don't have a driving club near my house, but I wish we had one.",
+    "You asked me about driving a car. Well, I have never tried driving a car.",
+    "I am too young for a licence. But I would like to try driving with an instructor.",
+    "Best wishes, Alisa"
+  ];
+
+  const jumbledLetter2 = [
+    "Maybe we can find a safe driving club for beginners.",
+    "Dear Jack.",
+    "Write back soon. Best wishes, Alex",
+    "Would you like to join such a club? I think yes – together it would be great.",
+    "How are you? Thanks for your email.",
+    "My dad says it is difficult but interesting.",
+    "You asked me about driving. I have never driven a car because I am only 14.",
+    "But I would really like to try it one day."
+  ];
+
+  const jumbledLetter3 = [
+    "Write back soon. Best wishes, Emma",
+    "Hi Jack!",
+    "You asked if I ever tried driving. No, I haven't. I'm only 13.",
+    "Maybe next summer we can find a safe driving school.",
+    "But I would like to try driving a car one day.",
+    "I think a driving club for teenagers sounds amazing.",
+    "Would you like to join such a club with me? We can learn together.",
+    "How is everything? Thank you for your last email."
+  ];
+
+  // Store original jumbled orders for reset
+  let originalOrder1 = [...jumbledLetter1];
+  let originalOrder2 = [...jumbledLetter2];
+  let originalOrder3 = [...jumbledLetter3];
+
+  // Helper: populate sortable list
+  function populateSortable(containerId, itemsArray) {
+    const ul = document.getElementById(containerId);
+    if (!ul) return;
+    ul.innerHTML = '';
+    itemsArray.forEach(text => {
+      const li = document.createElement('li');
+      li.textContent = text;
+      ul.appendChild(li);
+    });
+  }
+
+  // Helper: get current order as array of trimmed texts
+  function getCurrentOrder(containerId) {
+    const ul = document.getElementById(containerId);
+    if (!ul) return [];
+    return Array.from(ul.children).map(li => li.textContent.trim().replace(/\s+/g, ' '));
+  }
+
+  // Normalize for comparison
+  function normalize(str) {
+    return str.trim().replace(/\s+/g, ' ');
+  }
+
+  function checkOrder(containerId, correctArray, feedbackSpanId) {
+    const current = getCurrentOrder(containerId);
+    if (current.length !== correctArray.length) {
+      document.getElementById(feedbackSpanId).innerHTML = "❌ Ошибка количества строк. Обнови страницу.";
+      return;
+    }
+    let allGood = true;
+    for (let i = 0; i < current.length; i++) {
+      if (normalize(current[i]) !== normalize(correctArray[i])) {
+        allGood = false;
+        break;
+      }
+    }
+    const feedbackSpan = document.getElementById(feedbackSpanId);
+    if (allGood) {
+      feedbackSpan.innerHTML = "✅ Отлично! Это правильный порядок письма! Молодец! 🎉";
+      feedbackSpan.style.background = "#c8e6d9";
+    } else {
+      feedbackSpan.innerHTML = "⚠️ Неправильный порядок. Попробуй ещё раз. Подсказка: приветствие → вопрос/ответ → основная часть → прощание.";
+      feedbackSpan.style.background = "#ffe0b5";
+    }
+  }
+
+  function resetLetter(containerId, originalArray, feedbackSpanId) {
+    populateSortable(containerId, originalArray);
+    const feedbackSpan = document.getElementById(feedbackSpanId);
+    feedbackSpan.innerHTML = "🔄 Порядок сброшен к начальному. Перетащи строки заново!";
+    feedbackSpan.style.background = "#e9e1d0";
+    // re-init Sortable instances after reset (keep them working)
+    initSortableInstances();
+  }
+
+  // Sortable instances
+  let sortable1, sortable2, sortable3;
+
+  function initSortableInstances() {
+    if (sortable1) sortable1.destroy();
+    if (sortable2) sortable2.destroy();
+    if (sortable3) sortable3.destroy();
+    const el1 = document.getElementById('sortable-letter1');
+    const el2 = document.getElementById('sortable-letter2');
+    const el3 = document.getElementById('sortable-letter3');
+    if (el1) sortable1 = new Sortable(el1, { animation: 250, handle: 'li', ghostClass: 'sortable-ghost' });
+    if (el2) sortable2 = new Sortable(el2, { animation: 250, handle: 'li' });
+    if (el3) sortable3 = new Sortable(el3, { animation: 250, handle: 'li' });
+  }
+
+  // Initialize all three letters with jumbled versions
+  function initLetters() {
+    populateSortable('sortable-letter1', originalOrder1);
+    populateSortable('sortable-letter2', originalOrder2);
+    populateSortable('sortable-letter3', originalOrder3);
+    initSortableInstances();
+  }
+
+  // Attach event listeners after DOM ready
+  document.addEventListener('DOMContentLoaded', () => {
+    initLetters();
+
+    // Buttons for Letter 1
+    const check1 = document.querySelector('[data-check="letter1"]');
+    const reset1 = document.querySelector('[data-reset="letter1"]');
+    if (check1) {
+      check1.addEventListener('click', () => checkOrder('sortable-letter1', correctOrderLetter1, 'feedback-letter1'));
+    }
+    if (reset1) {
+      reset1.addEventListener('click', () => resetLetter('sortable-letter1', originalOrder1, 'feedback-letter1'));
+    }
+
+    // Buttons for Letter 2
+    const check2 = document.querySelector('[data-check="letter2"]');
+    const reset2 = document.querySelector('[data-reset="letter2"]');
+    if (check2) {
+      check2.addEventListener('click', () => checkOrder('sortable-letter2', correctOrderLetter2, 'feedback-letter2'));
+    }
+    if (reset2) {
+      reset2.addEventListener('click', () => resetLetter('sortable-letter2', originalOrder2, 'feedback-letter2'));
+    }
+
+    // Buttons for Letter 3
+    const check3 = document.querySelector('[data-check="letter3"]');
+    const reset3 = document.querySelector('[data-reset="letter3"]');
+    if (check3) {
+      check3.addEventListener('click', () => checkOrder('sortable-letter3', correctOrderLetter3, 'feedback-letter3'));
+    }
+    if (reset3) {
+      reset3.addEventListener('click', () => resetLetter('sortable-letter3', originalOrder3, 'feedback-letter3'));
+    }
+  });
+</script>
+</body>
+</html>
